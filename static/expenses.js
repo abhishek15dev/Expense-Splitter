@@ -152,6 +152,7 @@ async function showMoney(openedGroup, userId) {
   byId("no-payments").hidden = true;
   byId("payer").replaceChildren(...group.members.map((m) => new Option(m.name, m.id)));
   resetExpenseForm();
+  byId("export-link").href = `/api/groups/${group.id}/export.csv`;
   await refreshMoney();
 }
 

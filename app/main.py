@@ -7,7 +7,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
-from app import auth, expenses, groups, models, settle  # noqa: F401  (importing models registers the tables)
+from app import auth, expenses, export, groups, models, settle  # noqa: F401  (importing models registers the tables)
 from app.db import Base, check_database, engine
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
@@ -29,6 +29,7 @@ app.include_router(auth.router)
 app.include_router(groups.router)
 app.include_router(expenses.router)
 app.include_router(settle.router)
+app.include_router(export.router)
 
 
 @app.middleware("http")
