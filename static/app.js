@@ -106,6 +106,14 @@ function handleForm(id, path) {
   });
 }
 
+// Only one of "Log in" and "Create an account" is on screen at a time.
+for (const button of document.querySelectorAll("[data-show]")) {
+  button.addEventListener("click", () => {
+    for (const id of ["login-form", "signup-form"]) byId(id).hidden = id !== button.dataset.show;
+    message.textContent = "";
+  });
+}
+
 handleForm("login-form", "/api/login");
 handleForm("signup-form", "/api/signup");
 handleGroupForm("create-form", "/api/groups");

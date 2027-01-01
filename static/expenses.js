@@ -106,6 +106,9 @@ function expenseItem(expense) {
     await refreshMoney();
   });
 
+  edit.className = "small";
+  remove.className = "small danger";
+
   const buttons = document.createElement("div");
   buttons.append(edit, " ", remove);
   item.append(buttons);
@@ -127,11 +130,15 @@ async function refreshMoney() {
   if (balances.length !== group.members.length) return showPage();
 
   byId("balance-list").replaceChildren(...balances.map((b) => {
-    let text = `${b.name} is settled up`;
-    if (b.net > 0) text = `${b.name} gets back ${rupees(b.net)}`;
-    if (b.net < 0) text = `${b.name} owes ${rupees(-b.net)}`;
-    const item = listItem(text);
-    if (b.net !== 0) item.className = b.net > 0 ? "gets" : "owes";
+    let status = "is settled up";
+    if (b.net > 0) status = "gets back";
+    if (b.net < 0) status = "owes";
+    const who = element("span", `${b.name} ${status} `);
+    const item = listItem(who);
+    if (b.net !== 0) {
+      item.append(element("strong", rupees(Math.abs(b.net))));
+      item.className = b.net > 0 ? "gets" : "owes";
+    }
     return item;
   }));
   drawSettleUp(plan, payments);

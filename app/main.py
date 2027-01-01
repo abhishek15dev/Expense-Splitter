@@ -23,7 +23,7 @@ if not SECRET_KEY:
 # Create any tables that do not exist yet.
 Base.metadata.create_all(engine)
 
-app = FastAPI(title="Expense Splitter")
+app = FastAPI(title="Split Mate")
 app.add_middleware(SessionMiddleware, secret_key=SECRET_KEY, https_only=DEPLOYED)
 app.include_router(auth.router)
 app.include_router(groups.router)

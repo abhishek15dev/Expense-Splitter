@@ -3,44 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Expense Splitter</title>
+  <title>Split Mate: split hostel expenses</title>
+  <meta name="theme-color" content="#881337">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <h1>Expense Splitter</h1>
+  <header class="banner">
+    <div class="wrap">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#fff"/>
+        <text x="24" y="33" text-anchor="middle" font-size="27" font-weight="700" fill="#881337">₹</text>
+      </svg>
+      <div>
+        <h1>Split Mate</h1>
+        <p>Hostel kharcha, split fairly.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
   <p id="message" role="alert"></p>
 
   <section id="logged-out" hidden>
-    <form id="login-form">
+    <form id="login-form" class="card">
       <h2>Log in</h2>
       <label>Username <input name="username" autocomplete="username" required></label>
       <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
-      <button>Log in</button>
+      <button class="wide">Log in</button>
+      <p class="switch">New here? <button type="button" class="link" data-show="signup-form">Create an account</button></p>
     </form>
 
-    <form id="signup-form">
+    <form id="signup-form" class="card" hidden>
       <h2>Create an account</h2>
       <label>Your name <input name="name" autocomplete="name" required maxlength="40"></label>
       <label>Username <input name="username" autocomplete="username" required maxlength="20"></label>
       <label>Password (8 or more) <input name="password" type="password" autocomplete="new-password" required minlength="8"></label>
-      <button>Sign up</button>
+      <button class="wide">Sign up</button>
+      <p class="switch">Have an account? <button type="button" class="link" data-show="login-form">Log in</button></p>
     </form>
   </section>
 
   <section id="logged-in" hidden>
-    <p>Hello, <strong id="user-name"></strong> <button id="logout">Log out</button></p>
+    <p class="userbar"><span>Hello, <strong id="user-name"></strong></span> <button id="logout" class="small">Log out</button></p>
 
     <div id="home-view">
       <h2>My groups</h2>
       <ul id="group-list"></ul>
       <p id="no-groups" hidden>No groups yet. Create one, or join with a code.</p>
 
-      <form id="create-form">
+      <form id="create-form" class="card">
         <label>New group name <input name="name" required maxlength="60"></label>
         <button>Create group</button>
       </form>
 
-      <form id="join-form">
+      <form id="join-form" class="card">
         <label>Invite code <input name="code" required maxlength="12" autocapitalize="characters"></label>
         <button>Join group</button>
       </form>
@@ -49,9 +65,9 @@
     <div id="group-view" hidden>
       <p><a href="#">&larr; All groups</a></p>
       <h2 id="group-name"></h2>
-      <p>Invite code: <strong id="invite-code"></strong></p>
+      <p class="invite">Invite code <strong id="invite-code"></strong></p>
       <h3>Members</h3>
-      <ul id="member-list"></ul>
+      <ul id="member-list" class="chips"></ul>
 
       <h3>Balances</h3>
       <ul id="balance-list"></ul>
@@ -60,7 +76,7 @@
       <p id="all-settled" hidden>Everyone is settled up.</p>
       <ul id="plan-list"></ul>
 
-      <form id="expense-form">
+      <form id="expense-form" class="card">
         <h3 id="expense-title">Add an expense</h3>
         <label>Description <input name="description" required maxlength="100"></label>
         <label>Amount (₹) <input name="amount" required inputmode="decimal"></label>
@@ -87,6 +103,7 @@
       <ul id="payment-list"></ul>
     </div>
   </section>
+  </main>
 
   <script src="/static/app.js"></script>
   <script src="/static/expenses.js"></script>

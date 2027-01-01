@@ -35,6 +35,7 @@ function paymentItem(payment) {
   const item = listItem(`${text} on ${payment.created_at} `);
   const button = element("button", "Undo");
   button.type = "button";
+  button.className = "small";
   button.addEventListener("click", async () => {
     if (!confirm(`Remove this record?\n${text}`)) return;
     await sendPayment(`/api/groups/${group.id}/settlements/${payment.id}`, undefined, "DELETE");

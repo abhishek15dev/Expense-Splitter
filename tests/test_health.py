@@ -14,4 +14,4 @@ def test_health_reports_database():
 def test_home_page_loads():
     response = client.get("/")
     assert response.status_code == 200
-    assert "Expense Splitter" in response.text
+    assert "Split Mate" in response.text

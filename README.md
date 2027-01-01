@@ -1,4 +1,4 @@
-# Expense Splitter (IITR Hostel Edition)
+# Split Mate: Expense Splitter (IITR Hostel Edition)
 
 A web app for splitting shared expenses in hostel life: rooms, mess tables, trips and club events.
 
